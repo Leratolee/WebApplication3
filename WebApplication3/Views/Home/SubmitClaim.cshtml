@@ -1,0 +1,181 @@
+﻿<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>@ViewData["Title"]</title>
+
+    <style>
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #87CEEB;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        form {
+            background-color: #ffffff;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #2196f3;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="month"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #2196f3;
+            outline: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #ff9800;
+            }
+    </style>
+</head>
+
+<body>
+    <nav style="background-color:#4a90e2; padding:15px; display:flex; justify-content:space-between; align-items:center; color:white;">
+        <div style="font-weight:bold; font-size:20px;"></div>
+        <div>
+            <a href="SubmitClaim" style="color:white; margin-right:20px; text-decoration:none;">SubmitClaim</a>
+            <a href="ClaimTracking" style="color:white; margin-right:20px; text-decoration:none;">ClaimTracking</a>
+            <a href="CoordinatorApproval" style="color:white; margin-right:20px; text-decoration:none;">CoordinatorApproval</a>
+            <a href="HR Dashboard" style="color:white; text-decoration:none;">HRBoard</a>
+        </div>
+    </nav>
+
+    <h1>Submit Claim</h1>
+
+    <form asp-action="SubmitClaimform" onsubmit="return validateForm()">
+
+        <label for="FullNames">Full names</label>
+        <input id="FullNames" name="FullNames" placeholder="Type full names" type="text" required />
+        <div id="nameError" class="error"></div>
+
+        <label for="Hoursworked">Hours</label>
+        <input id="Hoursworked" name="Hoursworked" placeholder="Type Hours worked" type="number" required />
+        <div id="hoursError" class="error"></div>
+
+        <label for="HourlyRate">Hourly Rate</label>
+        <input id="HourlyRate" name="HourlyRate" placeholder="Type Hourly Rate" type="number" required />
+        <div id="rateError" class="error"></div>
+
+
+        <label for="TotalAmount">Total Amount (R)</label>
+        <input id="TotalAmount" name="TotalAmount" type="text" readonly />
+
+        <label for="Month">Select a month:</label>
+        <input type="month" id="month" name="month" required />
+
+        <label for="Notes">Additional notes</label>
+        <input id="Notes" name="Notes" placeholder="Type Additional notes" type="text" />
+
+        <label>Upload Supporting Documents</label>
+        <input type="file" id="fileInput" name="claimFile" accept=".pdf,.doc,.xlsx" required>
+
+        <button type="submit">Submit Claim</button>
+    </form>
+
+
+    <script>
+        const hoursInput = document.getElementById("Hoursworked");
+        const rateInput = document.getElementById("HourlyRate");
+        const totalInput = document.getElementById("TotalAmount");
+        const nameInput = document.getElementById("FullNames");
+
+        function calculateTotal() {
+            const hours = parseFloat(hoursInput.value);
+            const rate = parseFloat(rateInput.value);
+
+            if (hours > 0 && rate > 0) {
+                totalInput.value = (hours * rate).toFixed(2);
+            } else {
+                totalInput.value = "";
+            }
+        }
+
+
+        hoursInput.addEventListener("input", calculateTotal);
+        rateInput.addEventListener("input", calculateTotal);
+
+
+        function validateForm() {
+            let isValid = true;
+
+
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("hoursError").innerHTML = "";
+            document.getElementById("rateError").innerHTML = "";
+
+
+            const nameRegex = /^[A-Za-z\s]+$/;
+            if (!nameRegex.test(nameInput.value)) {
+                document.getElementById("nameError").innerHTML = "Name must contain only letters and spaces.";
+                isValid = false;
+            }
+
+
+            if (hoursInput.value <= 0) {
+                document.getElementById("hoursError").innerHTML = "Hours must be greater than 0.";
+                isValid = false;
+            }
+
+
+            if (rateInput.value <= 0) {
+                document.getElementById("rateError").innerHTML = "Hourly rate must be greater than 0.";
+                isValid = false;
+            }
+
+
+            if (totalInput.value === "") {
+                alert("Please enter valid Hours and Hourly Rate.");
+                isValid = false;
+            }
+
+            return isValid;
+        }
+    </script>
+
+</body>
+</html>

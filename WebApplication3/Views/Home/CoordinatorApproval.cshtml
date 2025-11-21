@@ -1,0 +1,214 @@
+﻿<html>
+<head>
+    <title>Pending Claims</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background-color: green;
+        }
+
+        .reject-btn {
+            background-color: red;
+        }
+
+        .flagged {
+            color: orange;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav style="background-color:#4a90e2; padding:15px; display:flex; justify-content:space-between; align-items:center; color:white;">
+        <div style="font-weight:bold; font-size:20px;"></div>
+        <div>
+            <a href="SubmitClaim" style="color:white; margin-right:20px; text-decoration:none;">SubmitClaim</a>
+            <a href="ClaimTracking" style="color:white; margin-right:20px; text-decoration:none;">ClaimTracking</a>
+            <a href="CoordinatorApproval" style="color:white; margin-right:20px; text-decoration:none;">CoordinatorApproval</a>
+            <a href="HR Dashboard" style="color:white; text-decoration:none;">HRBoard</a>
+        </div>
+    </nav>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #87CEEB;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #ff9800;
+            margin-bottom: 30px;
+        }
+
+        form {
+            background-color: #ffffff;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #2196f3;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="month"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #2196f3;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #ff9800;
+            }
+    </style>
+
+    <h2>Coordinator Approval</h2>
+
+    <table id="claimsTable">
+        <tr>
+            <th>Name</th>
+            <th>Claim</th>
+            <th>Submission Date</th>
+            <th>Hours worked</th>
+            <th>Hourly Rate</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>Joker Smith</td>
+            <td>Claim1</td>
+            <td>07/10/2025</td>
+            <td>7</td>
+            <td>R90</td>
+            <td class="status">Pending</td>
+            <td>
+                <button class="approve-btn" onclick="updateStatus(this, 'Approved')">Approve</button>
+                <button class="reject-btn" onclick="updateStatus(this, 'Rejected')">Reject</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Paul Kruger</td>
+            <td>Claim2</td>
+            <td>02/04/2025</td>
+            <td>10</td>
+            <td>R150</td>
+            <td class="status">Pending</td>
+            <td>
+                <button class="approve-btn" onclick="updateStatus(this, 'Approved')">Approve</button>
+                <button class="reject-btn" onclick="updateStatus(this, 'Rejected')">Reject</button>
+            </td>
+        </tr>
+    </table>
+
+    <script>
+
+        const POLICY = {
+            maxHours: 8,
+            minHourlyRate: 100,
+            maxHourlyRate: 500
+        };
+
+        const table = document.getElementById("claimsTable");
+
+
+        function checkClaims() {
+            for (let i = 1; i < table.rows.length; i++) { // skip header
+                const row = table.rows[i];
+                const hours = parseFloat(row.cells[3].innerText);
+                const rate = parseFloat(row.cells[4].innerText.replace('R',''));
+                const statusCell = row.cells[5];
+
+                let flagged = false;
+                let messages = [];
+
+                if (hours > POLICY.maxHours) {
+                    flagged = true;
+                    messages.push(`Hours exceed maximum (${POLICY.maxHours})`);
+                }
+
+                if (rate < POLICY.minHourlyRate || rate > POLICY.maxHourlyRate) {
+                    flagged = true;
+                    messages.push(`Rate out of policy range (${POLICY.minHourlyRate}-${POLICY.maxHourlyRate})`);
+                }
+
+                if (flagged) {
+                    statusCell.innerHTML = `⚠ Flagged<br><small>${messages.join("; ")}</small>`;
+                    statusCell.classList.add('flagged');
+                }
+            }
+        }
+
+
+        function updateStatus(button, newStatus) {
+            const row = button.closest('tr');
+            const statusCell = row.querySelector('.status');
+
+            if (statusCell.classList.contains('flagged') && newStatus === 'Approved') {
+                alert("This claim is flagged! Review policy warnings before approval.");
+            }
+
+            statusCell.textContent = newStatus;
+
+            if (newStatus === 'Approved') {
+                statusCell.style.color = 'green';
+                statusCell.style.fontWeight = 'bold';
+            } else if (newStatus === 'Rejected') {
+                statusCell.style.color = 'red';
+                statusCell.style.fontWeight = 'bold';
+            }
+        }
+
+
+        window.onload = checkClaims;
+    </script>
+
+</body>
+</html>
+
+

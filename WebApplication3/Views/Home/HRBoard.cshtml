@@ -1,0 +1,174 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>HR Dashboard</title>
+    <style>
+
+        body {
+            font-family: Segoe UI, Tahoma, sans-serif;
+            background-color: #f9fafb;
+            padding: 20px;
+        }
+
+        h2, h3 {
+            color: #333;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #f3b5d0;
+            color: #333;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: #4a90e2;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-warning {
+            background-color: #ff9800;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <nav style="background-color:#4a90e2; padding:15px; display:flex; justify-content:space-between; align-items:center; color:white;">
+        <div style="font-weight:bold; font-size:20px;"></div>
+        <div>
+            <a href="SubmitClaim" style="color:white; margin-right:20px; text-decoration:none;">SubmitClaim</a>
+            <a href="ClaimTracking" style="color:white; margin-right:20px; text-decoration:none;">ClaimTracking</a>
+            <a href="CoordinatorApproval" style="color:white; margin-right:20px; text-decoration:none;">CoordinatorApproval</a>
+            <a href="HRBoard" style="color:white; text-decoration:none;">HRBoard</a>
+        </div>
+    </nav>
+
+
+    <h2>HR Dashboard</h2>
+    <p>Manage approved claims, generate invoices, and update lecturer information.</p>
+
+    <!-- APPROVED CLAIMS SECTION -->
+    <div class="section">
+        <h3>Approved Claims</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Lecturer</th>
+                    <th>Date</th>
+                    <th>Hours</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Generate Invoice</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+                <tr>
+                    <td>claim.LecturerName</td>
+                    <td>claim.Date.ToShortDateString()</td>
+                    <td>claim.Hours</td>
+                    <td>claim.HourlyRate</td>
+                    <td>claim.Amount</td>
+                    <td>claim.Status</td>
+                    <td>
+                        <a class="btn btn-primary" href="/HR/GenerateInvoice/claim.LecturerId">Generate</a>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- INVOICE DOWNLOAD SECTION -->
+    <div class="section">
+        <h3>Generated Invoices</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice ID</th>
+                    <th>Lecturer</th>
+                    <th>Total Amount</th>
+                    <th>Date</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+                <tr>
+                    <td>invoice.InvoiceId</td>
+                    <td>invoice.LecturerId</td>
+                    <td>R invoice.TotalAmount</td>
+                    <td>invoice.GeneratedDate.ToShortDateString()</td>
+                    <td>
+                        <a class="btn btn-warning" href="/HR/DownloadPdf/invoice.InvoiceId">Download PDF</a>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UPDATE LECTURER INFORMATION SECTION -->
+    <div class="section">
+        <h3>Update Lecturer Information</h3>
+        <form method="post" action="/HR/UpdateLecturer">
+
+            <label>Lecturer ID</label>
+            <input class="form-control" name="LecturerId" />
+
+            <label>Full Name</label>
+            <input class="form-control" name="FullName" />
+
+            <label>Email</label>
+            <input class="form-control" name="Email" />
+
+            <label>Phone</label>
+            <input class="form-control" name="Phone" />
+
+            <label>Department</label>
+            <input class="form-control" name="Department" />
+
+            <button type="submit" class="btn btn-success">Save Changes</button>
+        </form>
+    </div>
+
+</body>
+</html>
